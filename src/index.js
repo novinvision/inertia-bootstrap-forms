@@ -2,6 +2,7 @@ import AmountInput from './AmountInput.vue';
 import CaptchaInput from './CaptchaInput.vue';
 import CheckboxButtonInput from './CheckboxButtonInput.vue';
 import CheckboxInput from './CheckboxInput.vue';
+import ShebaInput from './ShebaInput.vue';
 import CheckboxToggle from './CheckboxToggle.vue';
 import ChipsInput from './ChipsInput.vue';
 import ComboboxInput from './ComboboxInput.vue';
@@ -92,6 +93,7 @@ export {
     VoiceRecorderResultArea,
     CheckboxButtonInput,
     CheckboxInput,
+    ShebaInput,
     CheckboxToggle,
     ChipsInput,
     ComboboxInput,
