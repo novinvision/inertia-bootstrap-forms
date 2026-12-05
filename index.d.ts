@@ -70,6 +70,8 @@ export declare const CheckboxButtonInput: FieldComponent<{ type?: 'checkbox' | '
 export declare const CheckboxToggle: FieldComponent<{ type?: 'checkbox' | 'radio'; value?: any; trueValue?: any; falseValue?: any; checked?: boolean; hideInput?: boolean, formField?: boolean, formFieldCard?: boolean }>;
 export declare const ShebaInput: FieldComponent<{ placeholder?: string | null; prefix?: boolean; size?: 'sm' | 'lg' | null; inputClass?: string | string[] | Record<string, boolean> | null }>;
 
+export declare const CreditCardInput: FieldComponent<{ placeholder?: string | null; size?: 'sm' | 'lg' | null; inputClass?: string | string[] | Record<string, boolean> | null }>;
+
 export declare const VoiceRecorderInput: FieldComponent<{
     variant?: 'box' | 'button';
     url?: string;

@@ -3,6 +3,7 @@ import CaptchaInput from './CaptchaInput.vue';
 import CheckboxButtonInput from './CheckboxButtonInput.vue';
 import CheckboxInput from './CheckboxInput.vue';
 import ShebaInput from './ShebaInput.vue';
+import CreditCardInput from './CreditCardInput.vue';
 import CheckboxToggle from './CheckboxToggle.vue';
 import ChipsInput from './ChipsInput.vue';
 import ComboboxInput from './ComboboxInput.vue';
@@ -38,6 +39,8 @@ const FormAdorn = FormAdornInput;
 
 const components = {
     AmountInput,
+    ShebaInput,
+    CreditCardInput,
     CaptchaInput,
     VoiceRecorderInput,
     VoiceRecorderResultArea,
@@ -94,6 +97,7 @@ export {
     CheckboxButtonInput,
     CheckboxInput,
     ShebaInput,
+    CreditCardInput,
     CheckboxToggle,
     ChipsInput,
     ComboboxInput,
