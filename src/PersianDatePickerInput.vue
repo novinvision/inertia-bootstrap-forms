@@ -1,5 +1,5 @@
 <script>
-import {computed, defineAsyncComponent, defineComponent, onMounted, ref, watch} from 'vue';
+import {computed, defineAsyncComponent, defineComponent, nextTick, onMounted, ref, watch} from 'vue';
 import {fieldProps, useField} from './composables/useField.js';
 
 const Vue3PersianDatetimePicker = defineAsyncComponent(() => import('vue3-persian-datetime-picker'));
@@ -34,6 +34,7 @@ export default defineComponent({
     format: {type: String, default: 'jYYYY/jMM/jDD'},
     inputFormat: {type: String, default: null},
     editable: {type: Boolean, default: false},
+    clearable: {type: Boolean, default: true},
     simple: {type: Boolean, default: false},
     placeholder: {type: String, default: null},
     inputClass: {type: String, default: 'fanum'},
@@ -42,6 +43,8 @@ export default defineComponent({
   setup(props, {emit, expose}) {
     const field = useField(props, emit);
     const inputID = field.inputId;
+    const inputEl = ref(null);
+    const showCalendar = ref(false);
     const ready = ref(false);
     const detected = ref('en'); // identical on server and client until mounted
 
@@ -59,18 +62,43 @@ export default defineComponent({
 
     expose({clear: () => (field.model.value = null)});
 
+    function syncInput() {
+      nextTick(() => {
+        const el = inputEl.value;
+        const v = field.model.value;
+        if (el && typeof v === 'string' && el.value !== v) el.value = v;
+      });
+    }
 
-    return {...field, inputID, ready, resolvedLocale, showCalendar};
+    watch(() => field.model.value, syncInput);
+
+    return {...field, inputID, inputEl, ready, resolvedLocale, showCalendar, syncInput};
   },
+  methods: {
+    clearField() {
+      this.model = null;
+    },
+    clickShowCalendar() {
+      if(this.editable) {
+        this.showCalendar = true;
+      }
+    },
+  }
 });
-
-let showCalendar = ref(false);
 </script>
 
 <template>
   <div>
     <label class="form-control form-adorn form-persian-datepicker form-adorn-end">
-      <span @click="showCalendar = true" class="form-adorn-icon" aria-hidden="true">
+      <span type="button" @click.prevent="clearField" title="حذف" class="form-adorn-icon" aria-hidden="true" v-if="clearable && model">
+        <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14.5 9.50002L9.5 14.5M9.49998 9.5L14.5 14.5" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
+          <path
+              d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7"
+              stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span @click="clickShowCalendar" title="انتخاب تاریخ" class="form-adorn-icon" aria-hidden="true">
         <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
               d="M14 22H10C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14V12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12V14C22 17.7712 22 19.6569 20.8284 20.8284C20.1752 21.4816 19.3001 21.7706 18 21.8985"
@@ -111,6 +139,7 @@ let showCalendar = ref(false);
         :input-format="inputFormat || format"
         :disabled="isDisabled || readonly"
         :editable="editable"
+        :clearable="clearable"
         :simple="simple"
         jumpminute="15"
         :roundminute="true"
@@ -118,6 +147,7 @@ let showCalendar = ref(false);
         :auto-submit="true"
         v-bind="pickerOptions"
         @open="$emit('open')"
+        @vue:mounted="syncInput"
         @close="() => {
           showCalendar = false
           $emit('close')
