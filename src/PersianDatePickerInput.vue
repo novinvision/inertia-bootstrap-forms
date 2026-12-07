@@ -116,6 +116,7 @@ export default defineComponent({
       </span>
       <input
           :id="inputID"
+          ref="inputEl"
           type="text"
           autocomplete="off"
           :name="name"
