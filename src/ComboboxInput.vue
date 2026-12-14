@@ -76,6 +76,7 @@ export default defineComponent({
         /** Floating UI placement of the menu. */
         placement: { type: String, default: 'bottom-start' },
         size: { type: String, default: null },
+        toggleClass: { type: String, default: null },
         /** Hide the caret icon. */
         hideDropdown: { type: Boolean, default: false },
         locale: { type: String, default: null },
@@ -447,7 +448,7 @@ export default defineComponent({
             ref="toggle"
             type="button"
             class="combobox-toggle form-control"
-            :class="sizeClass"
+            :class="[sizeClass, toggleClass]"
             data-bs-toggle="combobox"
             :id="inputId"
             :disabled="isDisabled || readonly"

@@ -53,7 +53,13 @@ export declare const TextInput: FieldComponent<{ type?: string; placeholder?: st
 export declare const TextAreaInput: FieldComponent<{ rows?: number | string; placeholder?: string | null; size?: 'sm' | 'lg' | null }>;
 export declare const EmailInput: FieldComponent<{ placeholder?: string | null; locale?: Locale | null }>;
 export declare const PasswordInput: FieldComponent<{ placeholder?: string | null; toggle?: boolean; strength?: boolean; strengthText?: boolean; strengthMessages?: { weak?: string; fair?: string; good?: string; strong?: string } | null; strengthOptions?: { minLength?: number; thresholds?: number[]; weights?: object; scorer?: (password: string) => number }; size?: 'sm' | 'lg' | null; locale?: Locale | null }>;
-export declare const MobileInput: FieldComponent<{ placeholder?: string | null; locale?: Locale | null }>;
+export declare const MobileInput: FieldComponent<{
+    defaultCountry?: string;
+    flagUrl?: string;
+    size?: 'sm' | 'lg' | null;
+    placeholder?: string | null;
+    locale?: Locale | null;
+}>;
 export declare const FormAdornInput: FieldComponent<{ type?: string; placeholder?: string | null; startText?: string | null; endText?: string | null; size?: 'sm' | 'lg' | null }>;
 export declare const FormAdorn: typeof FormAdornInput;
 
