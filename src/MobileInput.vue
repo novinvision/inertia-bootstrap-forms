@@ -14,6 +14,8 @@ const props = defineProps({
   placeholder: {type: String, default: null},
   readonly: {type: Boolean, default: false},
   required: {type: Boolean, default: false},
+  showFlag: {type: Boolean, default: true},
+  showSelectedDial: {type: Boolean, default: true},
   defaultCountry: {type: String, default: DEFAULT_COUNTRY},
   flagUrl: {type: String, default: 'https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/{code}.svg'},
   size: {type: String, default: null},
@@ -145,13 +147,13 @@ watch(() => model.value, (v) => {
     >
       <template #selection="{ option }">
             <span class="d-inline-flex align-items-center gap-2 fanum">
-                <img :src="flag(option.c)" width="20" height="15" alt="" loading="lazy"/>
-                <span>+{{ option.c.dial }}</span>
+                <img :src="flag(option.c)" v-if="showFlag" width="20" height="15" alt="" loading="lazy"/>
+                <span v-if="showSelectedDial">+{{ option.c.dial }}</span>
             </span>
       </template>
       <template #option="{ option }">
             <span class="d-flex align-items-center gap-2 w-100 fanum">
-                <img :src="flag(option.c)" width="20" height="15" alt="" loading="lazy"/>
+                <img :src="flag(option.c)" v-if="showFlag" width="20" height="15" alt="" loading="lazy"/>
                 <span class="flex-grow-1 text-truncate" :dir="isFa ? 'rtl' : 'ltr'">{{ label(option.c) }}</span>
                 <span class="fg-secondary">+{{ option.c.dial }}</span>
             </span>
